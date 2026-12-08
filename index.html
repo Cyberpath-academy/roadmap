@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberPath Academy — Pass Security+ (SY0-701) &amp; Land Your First Cybersecurity Job</title>
+<meta name="description" content="CyberPath Academy: a guided CompTIA Security+ (SY0-701) path with hands-on challenges, mock exams and mentorship — from zero to your first cybersecurity job.">
+<meta name="theme-color" content="#030406">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23030406'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%232563eb' stroke-width='4'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CyberPath Academy — Pass Security+ (SY0-701) & Land Your First Cybersecurity Job">
+<meta property="og:description" content="One guided academy: step-by-step SY0-701 path, hands-on challenges, mock exams and mentorship.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CyberPath Academy — Security+ SY0-701, zero to first job">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"CyberPath Academy","description":"Guided CompTIA Security+ (SY0-701) training with hands-on challenges, mock exams and mentorship.","url":"https://www.skool.com/cyberpath-academy-4288/about","email":"academy.cyberpath@gmail.com","sameAs":["https://www.skool.com/cyberpath-academy-4288/about","https://discord.gg/CaASwJZAbP","https://www.tiktok.com/@academy.cyberpath","https://www.instagram.com/academy.cyberpath"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+
+<style>
+/* =========================================================
+   CYBERPATH ACADEMY — TERMINAL WORKSTATION THEME
+   Palette: obsidian blacks, charcoal-navy panels, navy/blue accents, white + slate text. NO green.
+   ========================================================= */
+:root{
+  --bg:#030406; --bg2:#080a0f; --panel:#0b0f17; --panel2:#0f1624;
+  --navy:#0d2137; --navy2:#143456; --blue:#1d4ed8; --blue2:#2563eb;
+  --sky:#7fb0ff; --white:#fff; --muted:#94a3b8; --line:#16233a;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:#fff;font-family:var(--sans);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;position:relative}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+ul{list-style:none}
+::selection{background:var(--blue2);color:#fff}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+input:focus-visible{outline:none}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--navy2)}
+
+/* ---------- Background layers: glow, grid (parallax), scanlines ---------- */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(900px 500px at 78% -5%,rgba(29,78,216,.16),transparent 65%),
+             radial-gradient(700px 500px at 0% 40%,rgba(13,33,55,.55),transparent 70%),var(--bg);
+}
+.gridbg{position:fixed;left:0;right:0;top:-48px;bottom:-48px;z-index:-1;pointer-events:none;will-change:transform;
+  background:linear-gradient(rgba(37,99,235,.055) 1px,transparent 1px) 0 0/48px 48px,
+             linear-gradient(90deg,rgba(37,99,235,.055) 1px,transparent 1px) 0 0/48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 85%)}
+body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0,rgba(255,255,255,.022) 1px,transparent 1px,transparent 3px);mix-blend-mode:screen}
+.glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s;
+  background:radial-gradient(circle,rgba(37,99,235,.15),transparent 65%);will-change:transform}
+.glow.on{opacity:1}
+
+.mono{font-family:var(--mono)}
+.cursor{display:inline-block;animation:blink 1.05s steps(1) infinite;font-family:var(--mono)}
+@keyframes blink{50%{opacity:0}}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{position:relative;padding:92px 0}
+
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--navy2),var(--blue2),#fff);z-index:150}
+
+/* ---------- Top command bar ---------- */
+.topbar{position:sticky;top:0;z-index:120;background:rgba(3,4,6,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.86rem;white-space:nowrap}
+.brand .prompt{color:var(--muted)}
+.brand .name{font-weight:700}
+.navlinks{display:flex;gap:6px;font-family:var(--mono);font-size:.82rem}
+.navlinks a{padding:7px 12px;color:var(--muted);border:1px solid transparent;transition:.2s}
+.navlinks a:hover,.navlinks a.active{color:#fff;border-color:var(--navy2);background:var(--navy)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.session{font-family:var(--mono);font-size:.72rem;color:var(--muted);white-space:nowrap}
+.session b{color:#fff;font-weight:500}
+.kbd{font-family:var(--mono);font-size:.7rem;padding:6px 9px;border:1px solid var(--navy2);background:var(--bg2);color:var(--muted);transition:.2s}
+.kbd:hover{color:#fff;border-color:var(--blue2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--mono);font-weight:600;font-size:.86rem;padding:13px 22px;
+  border:1px solid var(--blue2);background:var(--blue);color:#fff;position:relative;overflow:hidden;text-align:center;
+  transition:transform .2s ease-out,box-shadow .25s,background .2s,border-color .2s}
+.btn:hover{background:var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.22),0 10px 30px -8px rgba(37,99,235,.65)}
+.btn.navy{background:var(--navy);border-color:var(--navy2)}
+.btn.navy:hover{background:var(--navy2);border-color:var(--blue2)}
+.btn.ghost{background:transparent;border-color:var(--navy2)}
+.btn.ghost:hover{background:var(--navy);border-color:var(--blue2)}
+.btn.sm{padding:9px 15px;font-size:.78rem}
+.btn.lg{padding:17px 30px;font-size:.95rem}
+.btn.shine::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.menu-btn{display:none;background:transparent;border:1px solid var(--navy2);color:#fff;font-family:var(--mono);padding:8px 11px;font-size:.8rem}
+
+/* ---------- Terminal window ---------- */
+.term{background:var(--panel);border:1px solid var(--line);position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 30px 80px -30px rgba(29,78,216,.35)}
+.term-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border:1px solid var(--navy2);background:var(--navy);display:block}
+.dots i:first-child{background:#fff;border-color:#fff}
+.term-title{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term-meta{display:flex;gap:10px;white-space:nowrap}
+.term-meta .live{color:#fff}
+.term-meta .live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue2);margin-right:6px;box-shadow:0 0 8px var(--blue2);animation:pulseDot 1.8s infinite}
+@keyframes pulseDot{50%{opacity:.3}}
+
+/* ---------- Headings ---------- */
+.eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--sky);letter-spacing:.5px;margin-bottom:12px}
+.sec-title{font-family:var(--mono);font-weight:800;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.15;letter-spacing:-.8px}
+.hint{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:12px}
+.hint::before{content:"▸ ";color:var(--blue2);animation:nudge 1.4s ease-in-out infinite;display:inline-block}
+@keyframes nudge{50%{transform:translateX(4px)}}
+
+/* ---------- HERO ---------- */
+.hero{padding:60px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;font-weight:600;padding:8px 13px;border:1px solid var(--navy2);background:var(--navy);letter-spacing:.4px;margin-bottom:24px}
+.badge .dot{color:var(--sky);animation:pulseDot 1.8s infinite}
+.hero h1{font-family:var(--mono);font-weight:800;font-size:clamp(2rem,4.1vw,3.35rem);line-height:1.12;letter-spacing:-1.5px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hero h1 .ln span{display:inline-block;transform:translateY(115%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.14s}
+.hero h1 .ln:nth-child(3) span{animation-delay:.28s;color:var(--sky)}
+@keyframes rise{to{transform:none}}
+.hero .sub{color:var(--muted);font-size:1.08rem;margin-top:22px;max-width:460px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+
+.hero-stage{position:relative;perspective:1200px;padding:34px 0}
+#heroTerm{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
+.t-body{height:340px;overflow-y:auto;padding:16px 18px;font-family:var(--mono);font-size:.8rem;line-height:1.65;color:#cbd5e1;scroll-behavior:smooth}
+.t-line{white-space:pre-wrap;word-break:break-word;animation:lineIn .25s ease both}
+@keyframes lineIn{from{opacity:0;transform:translateX(-4px)}}
+.t-line .ok{color:#fff;font-weight:600}
+.t-line .dim{color:#64748b}
+.t-line .hl{color:var(--sky)}
+.t-line .cmd{color:#fff}
+.t-line .pr{color:var(--sky)}
+.t-link{display:inline-block;margin-top:4px;padding:6px 12px;border:1px solid var(--blue2);background:var(--navy);color:#fff;font-weight:600;transition:.2s}
+.t-link:hover{background:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.t-quick{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line);background:var(--bg2)}
+.chip{font-family:var(--mono);font-size:.72rem;padding:7px 10px;border:1px solid var(--navy2);background:var(--navy);color:#e2e8f0;transition:.2s}
+.chip:hover{border-color:var(--blue2);background:var(--navy2);color:#fff;transform:translateY(-2px);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+.t-input{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.82rem;background:#070a10}
+.t-input .pr{color:var(--sky);white-space:nowrap}
+.t-input input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;caret-color:#fff}
+.t-input input::placeholder{color:#475569}
+.t-input:focus-within{box-shadow:inset 0 0 0 1px var(--blue2)}
+
+.hud{position:absolute;z-index:3;will-change:transform;transition:transform .2s ease-out}
+.hud-in{background:rgba(11,15,23,.94);border:1px solid var(--navy2);padding:10px 14px;font-family:var(--mono);font-size:.66rem;letter-spacing:.3px;color:var(--muted);backdrop-filter:blur(6px);
+  box-shadow:0 12px 40px -12px rgba(29,78,216,.55);animation:floaty 6s ease-in-out infinite;transition:border-color .2s,box-shadow .2s}
+.hud-in:hover{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.2),0 12px 40px -12px rgba(29,78,216,.7)}
+.hud-in b{display:block;color:#fff;font-size:.78rem;margin-top:2px;font-weight:700}
+.hud-in .k{color:var(--sky)}
+.hud.h1{top:-4px;left:-30px}
+.hud.h2{top:90px;right:-34px}.hud.h2 .hud-in{animation-delay:-2s}
+.hud.h3{bottom:60px;left:-44px}.hud.h3 .hud-in{animation-delay:-4s}
+.hud.h4{bottom:-6px;right:-14px}.hud.h4 .hud-in{animation-delay:-1s}
+@keyframes floaty{50%{transform:translateY(-9px)}}
+.bar{height:4px;background:var(--navy);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--blue),#fff)}
+
+/* ---------- Stats strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--panel)}
+.stat{padding:22px 20px;border-right:1px solid var(--line);position:relative;transition:background .3s}
+.stat:last-child{border-right:0}
+.stat:hover{background:var(--panel2)}
+.stat b{display:block;font-family:var(--mono);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;line-height:1.1}
+.stat span{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.4px}
+
+/* ---------- Spotlight hover (follows cursor) ---------- */
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(37,99,235,.17),transparent 70%)}
+.spot:hover::after{opacity:1}
+
+/* ---------- ROADMAP ---------- */
+#roadmap{background:linear-gradient(180deg,transparent,rgba(8,10,15,.75) 12%,rgba(8,10,15,.75) 88%,transparent)}
+.road-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:36px;margin-top:40px;align-items:start}
+.acc{position:relative;display:flex;flex-direction:column;gap:12px}
+.acc::before{content:"";position:absolute;left:33px;top:20px;bottom:20px;width:1px;background:var(--line)}
+.acc-fill{position:absolute;left:33px;top:20px;width:2px;margin-left:-.5px;height:0;background:linear-gradient(var(--blue2),#fff);box-shadow:0 0 14px var(--blue2);transition:height .15s linear}
+.mod{position:relative;background:var(--panel);border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
+.mod:hover{border-color:var(--navy2)}
+.mod.open{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.12),0 24px 60px -30px rgba(29,78,216,.6)}
+.mod-head{width:100%;display:flex;align-items:center;gap:16px;padding:16px 18px;background:transparent;border:0;text-align:left;position:relative;z-index:1}
+.node{flex:none;width:30px;height:30px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--navy2);font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--sky);transition:.4s}
+.mod.passed .node{border-color:var(--blue2);color:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.mod.open .node{background:var(--navy)}
+.mod.done .node{background:var(--blue2);border-color:#fff;color:#fff}
+.mod-id{font-family:var(--mono);font-size:.66rem;color:var(--muted);letter-spacing:.6px}
+.mod-title{font-family:var(--mono);font-weight:700;font-size:.96rem;line-height:1.35}
+.mod-main{flex:1;min-width:0}
+.tag{display:inline-block;font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.5px;padding:3px 8px;border:1px solid var(--blue2);background:var(--navy);margin-left:6px;vertical-align:middle;white-space:nowrap}
+.tag.free{animation:tagGlow 2.4s infinite}
+@keyframes tagGlow{50%{box-shadow:0 0 0 4px rgba(37,99,235,.3)}}
+.chev{font-family:var(--mono);color:var(--sky);transition:transform .3s;flex:none}
+.mod.open .chev{transform:rotate(90deg)}
+.mod-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.mod.open .mod-body{grid-template-rows:1fr}
+.mod-body>div{overflow:hidden}
+.mod-inner{padding:0 18px 20px 64px;position:relative;z-index:1}
+.mod-inner p{color:var(--muted);font-size:.94rem}
+.mod-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.mod-cols h4{font-family:var(--mono);font-size:.68rem;color:var(--sky);margin-bottom:8px;letter-spacing:.5px;font-weight:600}
+.mod-cols li{font-size:.85rem;color:#e2e8f0;padding:2px 0 2px 16px;position:relative}
+.mod-cols li::before{content:">";position:absolute;left:0;color:var(--blue2);font-family:var(--mono)}
+.syl{font-family:var(--mono);background:var(--bg2);border:1px solid var(--line);padding:9px 11px;font-size:.74rem;color:#cbd5e1}
+.syl .p{color:var(--sky)}
+.mod-actions{margin-top:16px}
+
+.sim{position:sticky;top:88px}
+.sim-body{padding:20px}
+.sim-title{font-family:var(--mono);font-weight:700;font-size:1.05rem;margin-bottom:14px}
+.steps{display:flex;gap:6px;margin-bottom:8px}
+.steps button{flex:1;height:34px;background:var(--bg2);border:1px solid var(--line);font-family:var(--mono);font-size:.68rem;color:var(--muted);transition:.25s}
+.steps button.on{background:var(--navy);border-color:var(--blue2);color:#fff;transform:translateY(-2px)}
+.steps button:hover{border-color:var(--blue2)}
+.meter{margin-top:14px}
+.meter-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.meter-top b{color:#fff}
+.meter .track{height:10px;margin-top:6px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.meter .fill{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--blue) 0 6px,var(--blue2) 6px 8px);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.sim-log{margin-top:16px;min-height:62px;border:1px dashed var(--navy2);padding:11px;font-family:var(--mono);font-size:.75rem;color:#e2e8f0;background:var(--bg2)}
+.sim-log .pr{color:var(--sky)}
+.sim-ctrl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+/* ---------- CHEAT SHEETS ---------- */
+.tabs{display:flex;margin-top:36px;overflow-x:auto;border:1px solid var(--line);border-bottom:0;background:var(--bg2);scrollbar-width:thin}
+.tab{flex:1 1 auto;min-width:max-content;padding:14px 20px;background:transparent;border:0;border-right:1px solid var(--line);font-family:var(--mono);font-size:.8rem;color:var(--muted);text-align:left;transition:.2s;position:relative}
+.tab small{display:block;font-size:.64rem;color:#64748b;margin-top:1px}
+.tab:hover{color:#fff;background:var(--panel)}
+.tab.active{background:var(--panel);color:#fff}
+.tab.active::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--blue2);animation:grow .4s ease}
+@keyframes grow{from{transform:scaleX(0)}}
+.tab.active small{color:var(--sky)}
+.sheet{border:1px solid var(--line);background:var(--panel);padding:22px}
+.sheet-top{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sheet-cmd{font-family:var(--mono);font-size:.82rem;color:#cbd5e1;word-break:break-all}
+.sheet-cmd .pr{color:var(--sky)}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--navy2);background:var(--bg2);padding:8px 12px;font-family:var(--mono);font-size:.78rem;min-width:min(100%,260px);transition:.2s}
+.search:focus-within{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.2)}
+.search input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit;min-width:0}
+.search span{color:var(--sky)}
+.cards{display:grid;gap:10px;animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+.card{border:1px solid var(--line);background:var(--bg2);transition:border-color .2s}
+.card:hover{border-color:var(--navy2)}
+.card.open{border-color:var(--blue2)}
+.card.hide{display:none}
+.card-head{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.card-toggle{flex:1;display:flex;align-items:center;gap:12px;background:transparent;border:0;text-align:left;min-width:0}
+.card-title{font-family:var(--mono);font-weight:600;font-size:.88rem}
+.card-sum{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.ctag{font-family:var(--mono);font-size:.6rem;color:var(--sky);border:1px solid var(--navy2);padding:2px 6px;white-space:nowrap}
+.check{flex:none;width:22px;height:22px;border:1px solid var(--blue2);background:var(--bg);display:grid;place-items:center;color:transparent;font-size:.8rem;font-weight:800;transition:.25s}
+.check:hover{box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.card.checked .check{background:var(--blue2);color:#fff;transform:scale(1.12)}
+.card.checked .card-title{text-decoration:line-through;text-decoration-color:var(--blue2);color:var(--muted)}
+.copy{flex:none;font-family:var(--mono);font-size:.68rem;font-weight:600;padding:6px 10px;border:1px solid var(--navy2);background:var(--navy);color:#fff;transition:.2s;min-width:84px}
+.copy:hover{border-color:var(--blue2);background:var(--navy2)}
+.copy.done{background:var(--blue2);border-color:#fff}
+.card-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
+.card.open .card-body{grid-template-rows:1fr}
+.card-body>div{overflow:hidden}
+.card-inner{padding:2px 16px 14px;border-top:1px dashed var(--line)}
+.card-inner ul{margin-top:10px}
+.card-inner li{font-size:.85rem;color:#e2e8f0;padding:2px 0 2px 18px;position:relative}
+.card-inner li::before{content:"$";position:absolute;left:0;color:var(--blue2);font-family:var(--mono)}
+.card-inner li b{color:#fff}
+.ports{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.port{border:1px solid var(--line);background:var(--panel);padding:8px 10px;font-family:var(--mono);transition:.2s}
+.port:hover{border-color:var(--blue2);background:var(--navy);transform:translateY(-2px)}
+.port b{font-size:1rem}
+.port span{display:block;font-size:.68rem;color:var(--muted)}
+.ir{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-family:var(--mono);font-size:.74rem;align-items:center}
+.ir span{border:1px solid var(--navy2);background:var(--navy);padding:5px 9px;transition:.2s}
+.ir span:hover{border-color:var(--blue2);background:var(--navy2)}
+.ir i{font-style:normal;color:var(--sky)}
+.empty{display:none;font-family:var(--mono);color:var(--muted);font-size:.8rem;padding:16px;border:1px dashed var(--navy2)}
+.empty.show{display:block}
+.sheet-progress{margin-bottom:16px;padding:14px;border:1px solid var(--navy2);background:var(--navy)}
+.sheet-progress .meter{margin-top:0}
+.ck-done{display:none;margin-top:12px;font-family:var(--mono);font-size:.78rem;align-items:center;gap:12px;flex-wrap:wrap}
+.ck-done.show{display:flex;animation:fadeUp .5s both}
+.eq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--mono);font-size:.76rem;margin-bottom:12px}
+.eq span.b{border:1px solid var(--blue2);padding:3px 9px;background:var(--bg2)}
+.eq span.o{color:var(--sky)}
+.banner{margin-top:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 20px;background:linear-gradient(110deg,var(--navy),var(--navy2));border:1px solid var(--blue2);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.banner p{font-size:.92rem}
+.banner p b{font-family:var(--mono)}
+.banner .btn{background:#fff;color:#030406;border-color:#fff}
+.banner .btn:hover{background:#dbeafe}
+
+/* ---------- STRATEGY ---------- */
+.strat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px;position:relative}
+.strat-line{position:absolute;left:0;top:-22px;height:2px;width:0;background:linear-gradient(90deg,var(--blue2),#fff);box-shadow:0 0 14px var(--blue2);transition:width 1.8s cubic-bezier(.3,.7,.2,1) .3s}
+.strat.in .strat-line{width:100%}
+.strat::before{content:"";position:absolute;left:0;right:0;top:-22px;height:2px;background:var(--line)}
+.sc-in{background:var(--panel);border:1px solid var(--line);padding:22px;transition:transform .2s ease-out,border-color .3s,box-shadow .3s;height:100%;transform-style:preserve-3d}
+.sc-in:hover{border-color:var(--blue2);box-shadow:0 20px 50px -25px rgba(29,78,216,.8)}
+.sc .n{font-family:var(--mono);font-size:.72rem;color:var(--sky);margin-bottom:10px;position:relative;z-index:1}
+.sc h3{font-family:var(--mono);font-size:1.02rem;position:relative;z-index:1}
+.sc p{color:var(--muted);font-size:.88rem;margin-top:4px;position:relative;z-index:1}
+
+/* ---------- FINAL CTA ---------- */
+.final .term{border-color:var(--navy2);background:linear-gradient(180deg,var(--panel2),var(--bg2));box-shadow:0 0 0 1px rgba(37,99,235,.25),0 0 90px -20px rgba(29,78,216,.55);animation:ring 4s ease-in-out infinite}
+@keyframes ring{50%{box-shadow:0 0 0 1px rgba(37,99,235,.55),0 0 120px -10px rgba(29,78,216,.7)}}
+.final-body{padding:clamp(28px,5vw,60px)}
+.final-cmd{font-family:var(--mono);font-size:.86rem;color:var(--sky);margin-bottom:18px}
+.final-cmd .cursor{color:#fff}
+.final h2{font-family:var(--mono);font-weight:800;font-size:clamp(1.5rem,3.2vw,2.5rem);line-height:1.2;letter-spacing:-.8px;max-width:880px}
+.final .cta-row{margin-top:30px}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);background:var(--bg);padding:44px 0 110px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:36px}
+.foot-line{font-family:var(--mono);font-size:.84rem;color:#cbd5e1;max-width:480px}
+.foot-line .pr{color:var(--sky)}
+.status{margin-top:16px;font-family:var(--mono);font-size:.7rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}
+.status b{color:#fff;font-weight:500}
+.channels{display:grid;gap:8px;font-family:var(--mono);font-size:.8rem}
+.channels a{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);background:var(--panel);transition:.2s;min-width:0}
+.channels a:hover{border-color:var(--blue2);background:var(--navy);transform:translateX(5px)}
+.channels .k{color:var(--sky);flex:none;min-width:84px}
+.channels .v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copyright{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.7rem;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* ---------- Floating dock ---------- */
+#dock{position:fixed;right:20px;bottom:20px;z-index:130;display:flex;align-items:stretch;background:rgba(8,10,15,.96);border:1px solid var(--navy2);font-family:var(--mono);font-size:.8rem;
+  box-shadow:0 14px 50px -10px rgba(0,0,0,.9);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .4s,transform .4s,border-color .3s,box-shadow .3s;max-width:calc(100vw - 32px)}
+#dock.show{opacity:1;transform:none;pointer-events:auto}
+#dock.pulse{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(37,99,235,.25),0 0 30px rgba(37,99,235,.45),0 14px 50px -10px rgba(0,0,0,.9)}
+#dock.gone{display:none}
+#dock .main{padding:13px 16px;font-weight:600;white-space:nowrap;display:flex;gap:8px;align-items:center;transition:background .2s}
+#dock .main:hover{background:var(--navy)}
+#dock .main .pr{color:var(--sky)}
+#dock .ctl{background:transparent;border:0;border-left:1px solid var(--line);color:var(--muted);padding:0 12px;font-family:var(--mono);transition:.2s}
+#dock .ctl:hover{color:#fff;background:var(--navy)}
+#dock .restore{display:none;background:transparent;border:0;padding:13px 15px;font-family:var(--mono);font-weight:700}
+#dock.min .main,#dock.min .ctl{display:none}
+#dock.min .restore{display:block}
+
+/* ---------- Side section nav ---------- */
+.sidenav{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:110;display:none;flex-direction:column;gap:16px}
+.sidenav a{width:10px;height:10px;border:1px solid var(--blue2);background:var(--bg);position:relative;transition:.3s}
+.sidenav a::before{content:attr(data-l);position:absolute;right:20px;top:50%;transform:translate(8px,-50%);font-family:var(--mono);font-size:.68rem;color:#fff;background:var(--navy);border:1px solid var(--navy2);padding:3px 8px;white-space:nowrap;opacity:0;pointer-events:none;transition:.25s}
+.sidenav a:hover::before{opacity:1;transform:translate(0,-50%)}
+.sidenav a.on{background:var(--blue2);box-shadow:0 0 12px var(--blue2);transform:scale(1.3)}
+@media (min-width:1360px){.sidenav{display:flex}}
+
+/* ---------- Command palette ---------- */
+.pal{position:fixed;inset:0;z-index:300;background:rgba(3,4,6,.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
+.pal.open{display:flex;animation:fadeIn .2s}
+@keyframes fadeIn{from{opacity:0}}
+.pal-box{width:min(560px,92%);background:var(--panel);border:1px solid var(--blue2);box-shadow:0 0 0 4px rgba(37,99,235,.15),0 40px 100px -20px #000;animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:translateY(-10px) scale(.98);opacity:0}}
+.pal-in{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.9rem}
+.pal-in span{color:var(--sky)}
+.pal-in input{flex:1;background:transparent;border:0;outline:0;color:#fff;font:inherit}
+.pal ul{max-height:300px;overflow:auto;padding:6px}
+.pal li{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;font-family:var(--mono);font-size:.82rem;cursor:pointer;color:#cbd5e1;border:1px solid transparent}
+.pal li.on,.pal li:hover{background:var(--navy);border-color:var(--navy2);color:#fff}
+.pal li kbd{font-family:var(--mono);font-size:.66rem;color:var(--muted)}
+.pal li.none{cursor:default;color:var(--muted)}
+.pal-foot{padding:8px 14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.66rem;color:#64748b}
+
+.spark{position:fixed;width:6px;height:6px;pointer-events:none;z-index:400;margin:-3px 0 0 -3px}
+
+/* ---------- Reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.1s}.js .reveal.d2{transition-delay:.2s}.js .reveal.d3{transition-delay:.3s}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .strat{grid-template-columns:repeat(2,1fr)}
+  .strat-line,.strat::before{display:none}
+  .road-grid{grid-template-columns:1fr}
+  .sim{position:static}
+}
+@media (max-width:1023px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-stage{padding:0}
+  .hud{position:static;transform:none!important}
+  .hud-stack{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+  .hud-in{animation:none}
+  .navlinks{display:none}
+  .navlinks.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;padding:12px 4%;background:rgba(3,4,6,.98);border-bottom:1px solid var(--line)}
+  .menu-btn{display:block}
+  .session,.kbd{display:none}
+  .foot-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .glow{display:none}
+}
+@media (min-width:1024px){.hud-stack{display:contents}}
+@media (max-width:640px){
+  section{padding:64px 0}
+  .hero{padding-top:36px}
+  .nav-right .btn{padding:9px 12px;font-size:.72rem}
+  .brand .prompt{display:none}
+  .strat{grid-template-columns:1fr}
+  .mod-inner{padding:0 16px 18px}
+  .mod-cols{grid-template-columns:1fr}
+  .acc::before,.acc-fill{display:none}
+  .hud-stack{grid-template-columns:1fr}
+  .t-body{height:300px;font-size:.74rem}
+  .term-meta{display:none}
+  .cta-row .btn{width:100%}
+  .card-head{flex-wrap:wrap}
+  .card-toggle{flex-basis:100%;order:1}
+  .copy{order:2}
+  .ports{grid-template-columns:repeat(2,1fr)}
+  .banner .btn{width:100%}
+  #dock{right:12px;bottom:12px}
+  #dock .main{padding:11px 12px;font-size:.74rem}
+  .channels .k{min-width:68px}
+  .steps button{font-size:.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .reveal{opacity:1;transform:none}
+  .hero h1 .ln span{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="glow" id="glow"></div>
+<div class="gridbg" id="gridbg"></div>
+<div id="progress"></div>
+
+<!-- ================= TOP COMMAND BAR ================= -->
+<header class="topbar">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="CyberPath Academy home">
+      <span class="prompt">cyberpath@academy:~$</span><span class="cursor">█</span>
+      <span class="name">CyberPath Academy</span>
+    </a>
+    <nav class="navlinks" id="navlinks" aria-label="Primary">
+      <a href="#roadmap">~/roadmap</a>
+      <a href="#cheat-sheets">~/cheat-sheets</a>
+      <a href="#strategy">~/strategy</a>
+      <a href="#community">~/community</a>
+    </nav>
+    <div class="nav-right">
+      <button class="kbd" id="palBtn" aria-label="Open command palette">⌘K</button>
+      <span class="session">session <b id="sessionTime">00:00:00</b></span>
+      <a class="btn navy sm mag" href="https://www.skool.com/cyberpath-academy-4288/about" target="_blank" rel="noopener noreferrer">Join on Skool ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">[≡]</button>
+    </div>
+  </div>
+</header>
+
+<!-- Side section dots -->
+<nav class="sidenav" id="sidenav" aria-label="Sections">
+  <a href="#top" data-l="top" data-s="top"></a>
+  <a href="#roadmap" data-l="roadmap" data-s="roadmap"></a>
+  <a href="#cheat-sheets" data-l="cheat-sheets" data-s="cheat-sheets"></a>
+  <a href="#strategy" data-l="strategy" data-s="strategy"></a>
+  <a href="#community" data-l="join" data-s="community"></a>
+</nav>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <div class="badge"><span class="dot">[●]</span> UPDATED FOR COMPTIA SECURITY+ SY0-701</div>
+      <h1>
+        <span class="ln"><span>Pass Security+</span></span>
+        <span class="ln"><span>Get hands-on.</span></span>
+        <span class="ln"><span>Land your first job.</span></span>
+      </h1>
+      <p class="sub">One guided academy. Step-by-step path, hands-on challenges, mock exams and mentorship.</p>
+      <div class="cta-row">
+        <a class="btn lg shine mag" href="https://www.skool.com/cyberpath-academy-4288/about" target="_blank" rel="noopener noreferrer">Access CyberPath Academy on Skool →</a>
+        <a class="btn lg ghost mag" href="#roadmap">Explore the 7-Module Roadmap ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-stage reveal d2" id="heroStage">
+      <div class="term" id="heroTerm">
+        <div class="term-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="term-title">[ bash — cyberpath@academy:~/welcome ]</div>
+          <div class="term-meta"><span>PID 4817</span><span class="live">LIVE</span></div>
+        </div>
+        <div class="t-body" id="tBody" aria-live="polite"></div>
+        <div class="t-quick" id="tQuick">
+          <button class="chip" data-cmd="./roadmap --sy0-701">./roadmap --sy0-701</button>
+          <button class="chip" data-cmd="./preview --labs">./preview --labs</button>
+          <button class="chip" data-cmd="./career --first-job">./career --first-job</button>
+          <button class="chip" data-cmd="./join --skool">./join --skool</button>
+        </div>
+        <form class="t-input" id="tForm" autocomplete="off">
+          <span class="pr">visitor@cyberpath:~$</span>
+          <input id="tInput" type="text" spellcheck="false" autocapitalize="off" placeholder="help · modules · join" aria-label="Terminal command input">
+          <span class="cursor">█</span>
+        </form>
+      </div>
+      <div class="hud-stack">
+        <div class="hud h1" data-depth="26"><div class="hud-in"><span class="k">SY0-701 OBJECTIVES</span><b>100% ALIGNED</b><div class="bar"><i></i></div></div></div>
+        <div class="hud h2" data-depth="40"><div class="hud-in"><span class="k">HANDS-ON LABS</span><b>● ACTIVE</b></div></div>
+        <div class="hud h3" data-depth="32"><div class="hud-in"><span class="k">TRACK</span><b>ZERO → FIRST JOB</b></div></div>
+        <div class="hud h4" data-depth="22"><div class="hud-in"><span class="k">MOCK EXAMS + MENTORS</span><b>ONLINE</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats strip -->
+<div class="wrap">
+  <div class="stats reveal">
+    <div class="stat spot"><b><span class="cnt" data-to="7">0</span></b><span>MODULES</span></div>
+    <div class="stat spot"><b><span class="cnt" data-to="100" data-suf="%">0</span></b><span>SY0-701 ALIGNED</span></div>
+    <div class="stat spot"><b><span class="cnt" data-to="5">0</span></b><span>EXAM DOMAINS</span></div>
+    <div class="stat spot"><b><span class="cnt" data-to="1">0</span></b><span>GUIDED PATH</span></div>
+  </div>
+</div>
+
+<!-- ================= ROADMAP ================= -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><span class="scr">$ cat ./roadmap.md</span></div>
+      <h2 class="sec-title">7 modules. One guided path.</h2>
+      <p class="hint">Tap a module to open it</p>
+    </div>
+
+    <div class="road-grid">
+      <div class="acc reveal" id="acc"><i class="acc-fill" id="accFill"></i></div>
+
+      <aside class="sim reveal d2" id="simWrap">
+        <div class="term">
+          <div class="term-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="term-title">[ ./simulate_my_path.sh ]</div>
+            <div class="term-meta"><span class="live">RUN</span></div>
+          </div>
+          <div class="sim-body">
+            <div class="sim-title">Simulate My Path</div>
+            <div class="steps" id="simSteps"></div>
+            <div class="meter"><div class="meter-top"><span>EXAM READINESS</span><b id="m1v">0%</b></div><div class="track"><div class="fill" id="m1"></div></div></div>
+            <div class="meter"><div class="meter-top"><span>HANDS-ON EXPERIENCE</span><b id="m2v">0%</b></div><div class="track"><div class="fill" id="m2"></div></div></div>
+            <div class="meter"><div class="meter-top"><span>FIRST-JOB READINESS</span><b id="m3v">0%</b></div><div class="track"><div class="fill" id="m3"></div></div></div>
+            <div class="sim-log" id="simLog"></div>
+            <div class="sim-ctrl">
+              <button class="btn navy sm" id="simPlay">▶ Simulate</button>
+              <button class="btn ghost sm" id="simReset">Reset</button>
+              <a class="btn sm" href="https://www.skool.com/cyberpath-academy-4288/about" target="_blank" rel="noopener noreferrer">Start Module 00 ↗</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHEAT SHEETS ================= -->
+<section id="cheat-sheets">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><span class="scr">$ cat ./starter_sheets/*.md</span></div>
+      <h2 class="sec-title">Starter cheat sheets.</h2>
+      <p class="hint">Pick a tab · filter · copy</p>
+    </div>
+    <div class="tabs reveal" id="tabs" role="tablist"></div>
+    <div class="sheet reveal" id="sheet"></div>
+  </div>
+</section>
+
+<!-- ================= STRATEGY ================= -->
+<section id="strategy" style="background:linear-gradient(180deg,transparent,rgba(8,10,15,.75) 15%,rgba(8,10,15,.75) 85%,transparent)">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><span class="scr">$ ./strategy --zero-to-job</span></div>
+      <h2 class="sec-title">Zero → first job. 4 steps.</h2>
+    </div>
+    <div class="strat reveal" id="strat">
+      <i class="strat-line"></i>
+      <div class="sc"><div class="sc-in spot tilt"><div class="n">01</div><h3>Follow the roadmap</h3><p>7 guided modules.</p></div></div>
+      <div class="sc"><div class="sc-in spot tilt"><div class="n">02</div><h3>Do the challenges</h3><p>Real hands-on practice.</p></div></div>
+      <div class="sc"><div class="sc-in spot tilt"><div class="n">03</div><h3>Pass SY0-701</h3><p>Mock exams + mentors.</p></div></div>
+      <div class="sc"><div class="sc-in spot tilt"><div class="n">04</div><h3>Get job-ready</h3><p>Cert + real experience.</p></div></div>
+    </div>
+    <div class="reveal" style="margin-top:34px;text-align:center">
+      <a class="btn lg shine mag" href="https://www.skool.com/cyberpath-academy-4288/about" target="_blank" rel="noopener noreferrer">Start the path on Skool →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final" id="community">
+  <div class="wrap">
+    <div class="term reveal">
+      <div class="term-bar">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="term-title">[ bash — cyberpath@academy:~/enroll ]</div>
+        <div class="term-meta"><span>PID 7701</span><span class="live">READY</span></div>
+      </div>
+      <div class="final-body">
+        <div class="final-cmd">$ ./enroll --cyberpath <span class="cursor">█</span></div>
+        <h2>Stop piecing together random tutorials. Follow one complete SY0-701 roadmap—inside CyberPath Academy.</h2>
+        <div class="cta-row">
+          <a class="btn lg shine mag" href="https://www.skool.com/cyberpath-academy-4288/about" target="_blank" rel="noopener noreferrer">Enter CyberPath Academy on Skool →</a>
+          <a class="btn lg ghost mag" href="https://discord.gg/CaASwJZAbP" target="_blank" rel="noopener noreferrer">Join the Official Discord →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-line"><span class="pr">$</span> echo "CyberPath Academy — Up-to-Date SY0-701 Training, Hands-On Challenges &amp; Career Readiness."</div>
+        <div class="status"><span>[<b>●</b>] <b>online</b></span><span>uptime <b id="footTime">00:00:00</b></span></div>
+      </div>
+      <div class="channels">
+        <a href="https://www.skool.com/cyberpath-academy-4288/about" target="_blank" rel="noopener noreferrer"><span class="k">./skool</span><span class="v">skool.com/cyberpath-academy-4288</span></a>
+        <a href="https://discord.gg/CaASwJZAbP" target="_blank" rel="noopener noreferrer"><span class="k">./discord</span><span class="v">discord.gg/CaASwJZAbP</span></a>
+        <a href="mailto:academy.cyberpath@gmail.com"><span class="k">./email</span><span class="v">academy.cyberpath@gmail.com</span></a>
+        <a href="https://www.tiktok.com/@academy.cyberpath" target="_blank" rel="noopener noreferrer"><span class="k">./tiktok</span><span class="v">@academy.cyberpath</span></a>
+        <a href="https://www.instagram.com/academy.cyberpath" target="_blank" rel="noopener noreferrer"><span class="k">./instagram</span><span class="v">@academy.cyberpath</span></a>
+      </div>
+    </div>
+    <div class="copyright"><span>© <span id="yr">2025</span> CyberPath Academy</span><span>Not affiliated with CompTIA.</span></div>
+  </div>
+</footer>
+
+<!-- ================= FLOATING DOCK ================= -->
+<div id="dock" role="complementary" aria-label="Quick action">
+  <a class="main" href="https://www.skool.com/cyberpath-academy-4288/about" target="_blank" rel="noopener noreferrer"><span class="pr">&gt;</span> Join CyberPath on Skool ↗</a>
+  <button class="ctl" id="dockMin" aria-label="Minimize">_</button>
+  <button class="ctl" id="dockClose" aria-label="Dismiss">×</button>
+  <button class="restore" id="dockRestore" aria-label="Expand quick action">&gt;_</button>
+</div>
+
+<!-- ================= COMMAND PALETTE ================= -->
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal-box">
+    <div class="pal-in"><span>&gt;</span><input id="palIn" type="text" placeholder="Jump to… or join" autocomplete="off" spellcheck="false"></div>
+    <ul id="palList"></ul>
+    <div class="pal-foot">↑↓ navigate · ↵ select · esc close</div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CYBERPATH ACADEMY — INTERACTIVITY (vanilla JS)
+   ========================================================= */
+const SKOOL = 'https://www.skool.com/cyberpath-academy-4288/about';
+const DISCORD = 'https://discord.gg/CaASwJZAbP';
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const skoolBtn = (label, cls = 'btn sm') => `<a class="${cls}" href="${SKOOL}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+
+/* ---------- Utilities: particle burst, tween, scramble ---------- */
+function burst(x, y, n = 12) {
+  if (reduceMotion) return;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('i'); s.className = 'spark';
+    s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.background = Math.random() < .5 ? '#fff' : '#2563eb';
+    document.body.appendChild(s);
+    const a = Math.random() * Math.PI * 2, d = 28 + Math.random() * 56;
+    s.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(0)`, opacity: 0 }],
+      { duration: 550 + Math.random() * 350, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = () => s.remove();
+  }
+}
+function burstEl(el, n) { const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, n); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('.btn,.copy,.chip'); if (!b) return;
+  if (e.clientX || e.clientY) burst(e.clientX, e.clientY, 10); else burstEl(b, 10);
+});
+function tween(el, to, suf = '%', dur = 800) {
+  const from = parseInt(el.textContent) || 0, st = performance.now(); cancelAnimationFrame(el._r);
+  const f = t => { const p = Math.min(1, (t - st) / dur); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) el._r = requestAnimationFrame(f); };
+  el._r = requestAnimationFrame(f);
+}
+function scramble(el) {
+  if (reduceMotion) return;
+  const fin = el.dataset.t || el.textContent; el.dataset.t = fin; let f = 0; const total = 24, ch = '01#$/<>_[]';
+  const id = setInterval(() => {
+    f++; el.textContent = [...fin].map((c, i) => c === ' ' ? ' ' : (i < f / total * fin.length ? c : ch[Math.random() * ch.length | 0])).join('');
+    if (f >= total) { clearInterval(id); el.textContent = fin; }
+  }, 30);
+}
+
+/* ---------- Session timer + year ---------- */
+const t0 = Date.now(), pad = n => String(n).padStart(2, '0');
+setInterval(() => {
+  const s = Math.floor((Date.now() - t0) / 1000);
+  const str = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
+  $('#sessionTime').textContent = str; $('#footTime').textContent = str;
+}, 1000);
+$('#yr').textContent = new Date().getFullYear();
+
+/* ---------- Mobile menu ---------- */
+const navlinks = $('#navlinks'), menuBtn = $('#menuBtn');
+menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', navlinks.classList.toggle('open')));
+$$('#navlinks a').forEach(a => a.addEventListener('click', () => { navlinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
+
+/* ---------- Desktop-only effects: cursor glow, magnetic buttons, spotlight, tilt ---------- */
+if (fine && !reduceMotion) {
+  const glow = $('#glow'); let gx = innerWidth / 2, gy = 300, tx = gx, ty = gy;
+  addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; glow.classList.add('on'); }, { passive: true });
+  (function loop() {
+    gx += (tx - gx) * .1; gy += (ty - gy) * .1;
+    glow.style.transform = `translate3d(${gx}px,${gy}px,0)`; requestAnimationFrame(loop);
+  })();
+  $$('.mag').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .2}px,${(e.clientY - r.top - r.height / 2) * .32}px)`;
+    });
+    el.addEventListener('mouseleave', () => el.style.transform = '');
+  });
+  $$('.tilt').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(700px) rotateX(${-y * 9}deg) rotateY(${x * 9}deg) translateY(-4px)`;
+    });
+    el.addEventListener('mouseleave', () => el.style.transform = '');
+  });
+}
+document.addEventListener('mousemove', e => {   // spotlight on any .spot (also works for roadmap cards)
+  const s = e.target.closest && e.target.closest('.spot'); if (!s) return;
+  const r = s.getBoundingClientRect(); s.style.setProperty('--mx', (e.clientX - r.left) + 'px'); s.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}, { passive: true });
+
+/* ---------- Module data (kept short) ---------- */
+const MODULES = [
+  { id:'MOD_00', n:'00', label:'Module 00', title:'Introduction', free:true, desc:'How the course works and your step-by-step roadmap.',
+    learn:['How the academy is structured','Why cybersecurity matters','Your exact roadmap'], files:['welcome.md','roadmap.md','start_here/'] },
+  { id:'MOD_01', n:'01', label:'Module 01', title:'How to Pass Your SY0-701 Security+ Exam', desc:'Exam strategy, mentorship, mock exams and hands-on challenges.',
+    learn:['SY0-701 objectives map','Exam-day strategy','Mock exams + mentors'], files:['exam_strategy.md','mock_exams/','challenges/'] },
+  { id:'SEC_01', n:'S1', label:'Section 1', title:'General Security Concepts', desc:'Controls, CIA triad, Zero Trust and cryptography.',
+    learn:['Security controls','CIA triad + Zero Trust','Crypto fundamentals'], files:['controls.md','cia_triad.md','crypto.md'] },
+  { id:'SEC_02', n:'S2', label:'Section 2', title:'Threats, Vulnerabilities and Mitigations', desc:"The adversary's playbook, and how to stop it.",
+    learn:['Threat actors','Social engineering + malware','Matching mitigations'], files:['threat_actors.md','malware.md','mitigations.md'] },
+  { id:'SEC_03', n:'S3', label:'Section 3', title:'Security Architecture', desc:'Secure design, cloud, virtualization and resilience.',
+    learn:['Secure network design','Cloud + virtualization','Infrastructure resilience'], files:['network_design.md','cloud.md','resilience.md'] },
+  { id:'SEC_04', n:'S4', label:'Section 4', title:'Security Operations', desc:'Incident response, monitoring, forensics, threat hunting.',
+    learn:['Incident response','Monitoring + forensics','Threat hunting'], files:['incident_response.md','monitoring.md','hunting.md'] },
+  { id:'SEC_05', n:'S5', label:'Section 5', title:'Security Management and Oversight', desc:'Governance, risk, compliance and auditing.',
+    learn:['Policy + governance','Risk + compliance','Auditing + improvement'], files:['governance.md','risk.md','audit.md'] }
+];
+
+/* ---------- Roadmap accordion ---------- */
+const acc = $('#acc');
+acc.insertAdjacentHTML('beforeend', MODULES.map((m, i) => `
+  <div class="mod spot ${i === 0 ? 'open' : ''}">
+    <button class="mod-head" aria-expanded="${i === 0}">
+      <span class="node">${m.n}</span>
+      <span class="mod-main">
+        <span class="mod-id">${m.id}${m.free ? '<span class="tag free">FREE PREVIEW INSIDE SKOOL</span>' : ''}</span><br>
+        <span class="mod-title">${m.label} — ${m.title}</span>
+      </span>
+      <span class="chev">&gt;</span>
+    </button>
+    <div class="mod-body"><div><div class="mod-inner">
+      <p>${m.desc}</p>
+      <div class="mod-cols">
+        <div><h4>// YOU'LL LEARN</h4><ul>${m.learn.map(o => `<li>${o}</li>`).join('')}</ul></div>
+        <div><h4>// INSIDE</h4><div class="syl">${m.files.map(s => `<div><span class="p">$</span> ${s}</div>`).join('')}</div></div>
+      </div>
+      <div class="mod-actions">${skoolBtn(m.free ? 'Start free preview ↗' : 'Unlock on Skool ↗')}</div>
+    </div></div></div>
+  </div>`).join(''));
+acc.addEventListener('click', e => {
+  const head = e.target.closest('.mod-head'); if (!head) return;
+  const mod = head.parentElement, was = mod.classList.contains('open');
+  $$('.mod', acc).forEach(x => { x.classList.remove('open'); $('.mod-head', x).setAttribute('aria-expanded', false); });
+  if (!was) { mod.classList.add('open'); head.setAttribute('aria-expanded', true); }
+});
+
+/* ---------- Path simulator ---------- */
+const SIM = { exam:[0,6,22,38,54,68,82,94], hands:[0,8,18,34,50,66,82,95], job:[0,4,12,24,38,54,70,90] };
+const SIM_MSG = [
+  'Press Simulate, or tap a step.',
+  '00 ✓ Roadmap clear.',
+  '01 ✓ Exam strategy unlocked.',
+  'S1 ✓ Concepts + crypto.',
+  'S2 ✓ You know the threats.',
+  'S3 ✓ Architecture covered.',
+  'S4 ✓ Security operations.',
+  'S5 ✓ Path complete. Exam-ready, experience-backed.'
+];
+let simStep = 0, simTimer = null;
+const simSteps = $('#simSteps');
+simSteps.innerHTML = MODULES.map((m, i) => `<button data-s="${i + 1}" title="${m.label}">${m.n}</button>`).join('');
+function renderSim(step) {
+  simStep = step;
+  $$('button', simSteps).forEach((b, i) => b.classList.toggle('on', i < step));
+  $$('.mod', acc).forEach((m, i) => m.classList.toggle('done', i < step));
+  [['m1', 'exam'], ['m2', 'hands'], ['m3', 'job']].forEach(([id, k]) => { $('#' + id).style.width = SIM[k][step] + '%'; tween($('#' + id + 'v'), SIM[k][step]); });
+  const done = step === MODULES.length;
+  $('#simLog').innerHTML = `<span class="pr">&gt;</span> ${SIM_MSG[step]}` + (done ? `<div style="margin-top:10px">${skoolBtn('Begin on Skool ↗')}</div>` : '');
+  if (done) burstEl($('#simLog'), 22);
+}
+function stopSim() { clearInterval(simTimer); simTimer = null; $('#simPlay').textContent = '▶ Simulate'; }
+function playSim() {
+  if (simTimer) return stopSim();
+  if (simStep >= MODULES.length) renderSim(0);
+  $('#simPlay').textContent = '❚❚ Pause';
+  renderSim(simStep + 1);
+  simTimer = setInterval(() => { renderSim(simStep + 1); if (simStep >= MODULES.length) stopSim(); }, 1100);
+}
+$('#simPlay').addEventListener('click', playSim);
+$('#simReset').addEventListener('click', () => { stopSim(); renderSim(0); });
+simSteps.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; stopSim(); const s = +b.dataset.s; renderSim(simStep === s ? s - 1 : s); });
+renderSim(0);
+// Auto-play once when the simulator scrolls into view (grabs attention)
+let simAuto = false;
+new IntersectionObserver((en, o) => { if (en[0].isIntersecting && !simAuto && !reduceMotion) { simAuto = true; setTimeout(() => { if (simStep === 0 && !simTimer) playSim(); }, 700); o.disconnect(); } }, { threshold: .6 }).observe($('#simWrap'));
+
+/* ---------- Hero mini-terminal ---------- */
+const tBody = $('#tBody'), tInput = $('#tInput'), tForm = $('#tForm');
+const hist = []; let hIdx = 0, queue = Promise.resolve(), touched = false;
+const esc = s => s.replace(/[&<>]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c]));
+function printLine(html) { const d = document.createElement('div'); d.className = 't-line'; d.innerHTML = html || '&nbsp;'; tBody.appendChild(d); tBody.scrollTop = tBody.scrollHeight; }
+function printLines(lines, delay = 70) { queue = queue.then(async () => { for (const l of lines) { printLine(l); await sleep(reduceMotion ? 0 : delay); } }); return queue; }
+const launch = `<a class="t-link" href="${SKOOL}" target="_blank" rel="noopener noreferrer">&gt; Launch CyberPath Academy on Skool ↗</a>`;
+const COMMANDS = {
+  help: () => ['<span class="hl">commands</span>', '  <span class="cmd">modules</span>  list the 7 modules', '  <span class="cmd">join</span>     get your Skool link', '  <span class="cmd">clear</span>    clear screen'],
+  modules: () => ['<span class="hl">$ ls ./curriculum</span>', ...MODULES.map(m => `  <span class="cmd">${m.n}</span>  ${m.title.length > 34 ? m.title.slice(0, 32) + '…' : m.title}${m.free ? ' <span class="ok">[FREE]</span>' : ''}`), launch],
+  roadmap: () => ['<span class="hl">[ROADMAP]</span> SY0-701 path loaded', '  <span class="ok">00 ▸ 01 ▸ S1 ▸ S2 ▸ S3 ▸ S4 ▸ S5</span>', '  <span class="dim">objectives: 100% aligned</span>', launch],
+  preview: () => ['<span class="hl">[LABS]</span> mounting /labs … <span class="ok">active</span>', '  → spot phishing + malware', '  → review a network design', '  → run an incident response', launch],
+  career: () => ['<span class="hl">[CAREER]</span> building pipeline', '  roadmap ▸ challenges ▸ SY0-701 ▸ <span class="ok">first job</span>', launch],
+  join: () => ['<span class="hl">[JOIN]</span> skool.com/cyberpath-academy-4288 … <span class="ok">200 OK</span>', 'Module 00 is a <span class="ok">free preview</span>.', launch, `<a class="t-link" href="${DISCORD}" target="_blank" rel="noopener noreferrer">&gt; Official Discord ↗</a>`]
+};
+const ALIAS = { './roadmap --sy0-701':'roadmap', './roadmap':'roadmap', roadmap:'roadmap', './preview --labs':'preview', './preview':'preview', preview:'preview', labs:'preview',
+  './career --first-job':'career', './career':'career', career:'career', './join --skool':'join', './join':'join', join:'join', enroll:'join',
+  help:'help', '?':'help', modules:'modules', ls:'modules', clear:'clear', cls:'clear' };
+function runCommand(raw) {
+  const cmd = raw.trim(); if (!cmd) return;
+  hist.push(cmd); hIdx = hist.length;
+  const key = ALIAS[cmd.toLowerCase().replace(/\s+/g, ' ')];
+  if (key === 'clear') { queue = queue.then(() => { tBody.innerHTML = ''; }); return; }
+  queue = queue.then(() => printLine(`<span class="pr">visitor@cyberpath:~$</span> <span class="cmd">${esc(cmd)}</span>`));
+  if (!key) { printLines([`bash: ${esc(cmd.split(' ')[0])}: command not found. Try <span class="cmd">help</span>`]); return; }
+  printLines(COMMANDS[key]());
+}
+async function typeAndRun(text) {
+  tInput.value = '';
+  if (!reduceMotion) for (const ch of text) { tInput.value += ch; await sleep(22); }
+  tInput.value = ''; runCommand(text);
+}
+(async function boot() {
+  await printLines([
+    '<span class="dim">CyberPath Academy OS v7.01</span>',
+    '[ <span class="ok">OK</span> ] SY0-701 objectives ........ 100%',
+    '[ <span class="ok">OK</span> ] hands-on labs ............. active',
+    '[ <span class="ok">OK</span> ] mock exams + mentors ...... online',
+    'Tap a command ↓ or type <span class="cmd">help</span>'
+  ], reduceMotion ? 0 : 240);
+  await sleep(900);
+  if (!touched) typeAndRun('./roadmap --sy0-701');   // attract attention: auto-demo until the visitor takes over
+})();
+['pointerdown', 'keydown'].forEach(ev => $('#heroTerm').addEventListener(ev, () => touched = true));
+$('#tQuick').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { touched = true; typeAndRun(b.dataset.cmd); } });
+tForm.addEventListener('submit', e => { e.preventDefault(); runCommand(tInput.value); tInput.value = ''; });
+tInput.addEventListener('keydown', e => {
+  if (e.key === 'ArrowUp' && hist.length) { e.preventDefault(); hIdx = Math.max(0, hIdx - 1); tInput.value = hist[hIdx] || ''; }
+  if (e.key === 'ArrowDown' && hist.length) { e.preventDefault(); hIdx = Math.min(hist.length, hIdx + 1); tInput.value = hist[hIdx] || ''; }
+});
+tBody.addEventListener('click', () => { if (!getSelection().toString()) tInput.focus({ preventScroll: true }); });
+
+/* ---------- HUD parallax + terminal tilt ---------- */
+(function parallax() {
+  if (!fine || reduceMotion) return;
+  const stage = $('#heroStage'), term = $('#heroTerm'), huds = $$('.hud'); let raf;
+  stage.addEventListener('mousemove', e => {
+    if (innerWidth < 1024) return;
+    const r = stage.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      term.style.transform = `rotateY(${nx * 5}deg) rotateX(${-ny * 5}deg)`;
+      huds.forEach(h => { const d = +h.dataset.depth; h.style.transform = `translate3d(${nx * d}px,${ny * d}px,0)`; });
+    });
+  });
+  stage.addEventListener('mouseleave', () => { term.style.transform = ''; huds.forEach(h => h.style.transform = ''); });
+})();
+
+/* ---------- Cheat sheets (short & scannable) ---------- */
+const SHEETS = [
+  { file:'01_sy0-701_foundations.sh', label:'Section 1 & 3', cards:[
+    { title:'CIA Triad', tag:'SECTION 1', summary:'Confidentiality · Integrity · Availability',
+      details:['<b>Confidentiality</b> → encryption, access control','<b>Integrity</b> → hashing, signatures','<b>Availability</b> → redundancy, backups'],
+      copy:'# CIA Triad\nConfidentiality = only authorized access (encryption, access control)\nIntegrity = no unauthorized change (hashing, signatures)\nAvailability = accessible when needed (redundancy, backups)' },
+    { title:'Zero Trust', tag:'SECTION 1', summary:'Never trust, always verify',
+      details:['<b>Verify</b> every request','<b>Least privilege</b> access','<b>Assume breach</b> → segment'],
+      copy:'# Zero Trust\n1. Never trust, always verify\n2. Least privilege\n3. Assume breach / micro-segmentation\n4. Continuous validation' },
+    { title:'Symmetric vs. Asymmetric', tag:'CRYPTO', summary:'One shared key vs. key pair',
+      details:['<b>Symmetric</b> (AES) → 1 key, fast','<b>Asymmetric</b> (RSA, ECC) → public + private key'],
+      copy:'# Symmetric vs Asymmetric\nSymmetric  = 1 shared key, fast (AES)\nAsymmetric = public + private key pair (RSA, ECC)\nTLS: asymmetric swaps keys, symmetric encrypts data' },
+    { title:'Hashing & PKI', tag:'CRYPTO', summary:'Integrity + chain of trust',
+      details:['<b>Hash</b> (SHA-256) → one-way digest','<b>PKI</b> → CA issues certificates','<b>CRL / OCSP</b> → revocation'],
+      copy:'# Hashing & PKI\nHash (SHA-256) = one-way digest -> integrity\nPKI = CA issues certs binding identity to public key\nRevocation = CRL / OCSP' },
+    { title:'Secure Ports & Protocols', tag:'SECTION 3', summary:'22 · 53 · 80 · 443 · 445 · 3389',
+      ports:[['22','SSH'],['53','DNS'],['80','HTTP'],['443','HTTPS'],['445','SMB'],['3389','RDP']],
+      copy:'# Ports & Protocols\n22   SSH\n53   DNS\n80   HTTP\n443  HTTPS\n445  SMB\n3389 RDP' }
+  ]},
+  { file:'02_adversary_playbook.sh', label:'Section 2 & 4', cards:[
+    { title:'Phishing', tag:'THREAT', summary:'Fix → awareness training + MFA',
+      details:['<b>Attack</b> → fake messages steal logins','<b>Fix</b> → email filtering, MFA, training'],
+      copy:'# Phishing\nAttack : fake messages steal credentials\nFix    : email filtering, MFA, awareness training' },
+    { title:'Social Engineering', tag:'THREAT', summary:'Fix → verify identity, policies',
+      details:['<b>Attack</b> → manipulating people','<b>Fix</b> → verification steps, physical controls'],
+      copy:'# Social Engineering\nAttack : pretexting, impersonation, tailgating\nFix    : verification procedures, physical controls, training' },
+    { title:'Malware', tag:'THREAT', summary:'Fix → EDR, patching, backups',
+      details:['<b>Attack</b> → ransomware, trojans, worms','<b>Fix</b> → EDR, allowlisting, offline backups'],
+      copy:'# Malware\nAttack : ransomware, trojans, worms\nFix    : EDR, patching, allowlisting, offline backups' },
+    { title:'Unpatched Vulnerabilities', tag:'THREAT', summary:'Fix → scan + patch fast',
+      details:['<b>Attack</b> → known flaws exploited','<b>Fix</b> → vulnerability scans, patch management'],
+      copy:'# Unpatched Vulnerabilities\nAttack : known CVEs exploited at scale\nFix    : vulnerability scanning, patch management' },
+    { title:'5 SOC Incident Response Phases', tag:'SECTION 4', summary:'Preparation → … → Post-Incident',
+      ir:['Preparation','Detection & Analysis','Containment','Eradication & Recovery','Post-Incident'],
+      copy:'# SOC Incident Response\nPreparation -> Detection & Analysis -> Containment -> Eradication & Recovery -> Post-Incident' }
+  ]},
+  { file:'03_exam_to_first_job.sh', label:'Module 01 & Career', checklist:true, cards:[
+    { title:'Walk the roadmap', tag:'MODULE 00', summary:'Free preview inside Skool' },
+    { title:'Master the 5 SY0-701 domains', tag:'SECTIONS 1–5', summary:'Guided, one section at a time' },
+    { title:'Complete hands-on challenges', tag:'PRACTICAL', summary:'Real, demonstrable experience' },
+    { title:'Take full mock exams', tag:'MODULE 01', summary:'Timed, with mentor feedback' },
+    { title:'Pass Security+ SY0-701', tag:'CERTIFIED', summary:'Exam readiness + domain mastery' },
+    { title:'Get first-job ready', tag:'CAREER', summary:'Certification + real experience' }
+  ]}
+];
+const tabsEl = $('#tabs'), sheetEl = $('#sheet'); let activeTab = 0;
+tabsEl.innerHTML = SHEETS.map((s, i) => `<button class="tab ${i === 0 ? 'active' : ''}" role="tab" data-t="${i}" aria-selected="${i === 0}">${s.file}<small>// ${s.label}</small></button>`).join('');
+
+function cardHTML(c, i, checklist) {
+  let detail = '';
+  if (c.details) detail = `<ul>${c.details.map(d => `<li>${d}</li>`).join('')}</ul>`;
+  if (c.ports) detail = `<div class="ports">${c.ports.map(p => `<div class="port"><b>${p[0]}</b><span>${p[1]}</span></div>`).join('')}</div>`;
+  if (c.ir) detail = `<div class="ir">${c.ir.map((p, k) => (k ? '<i>→</i>' : '') + `<span>${p}</span>`).join('')}</div>`;
+  const open = i === 0 && !checklist;
+  const search = (c.title + ' ' + c.tag + ' ' + c.summary + ' ' + (c.details || []).join(' ') + ' ' + (c.ports ? c.ports.flat().join(' ') : '') + ' ' + (c.ir || []).join(' ')).toLowerCase().replace(/<[^>]+>/g, '').replace(/"/g, '');
+  return `<div class="card ${open ? 'open' : ''}" data-search="${search}" data-i="${i}">
+    <div class="card-head">
+      ${checklist ? '<button class="check" aria-label="Mark complete">✓</button>' : ''}
+      <button class="card-toggle" aria-expanded="${open}" ${detail ? '' : 'tabindex="-1" style="cursor:default"'}>
+        <span style="flex:1;min-width:0"><span class="card-title">${checklist ? String(i + 1).padStart(2, '0') + ' · ' : ''}${c.title}</span><span class="card-sum">${c.summary}</span></span>
+        <span class="ctag">${c.tag}</span>${detail ? `<span class="chev" style="transform:none">${open ? '−' : '+'}</span>` : ''}
+      </button>
+      ${c.copy ? '<button class="copy" data-copy>[ COPY ]</button>' : ''}
+    </div>
+    ${detail ? `<div class="card-body"><div><div class="card-inner">${detail}</div></div></div>` : ''}
+  </div>`;
+}
+function renderSheet(i) {
+  activeTab = i; const s = SHEETS[i];
+  $$('.tab', tabsEl).forEach((t, k) => { t.classList.toggle('active', k === i); t.setAttribute('aria-selected', k === i); });
+  const intro = s.checklist ? `
+    <div class="eq"><span class="b">exam readiness</span><span class="o">+</span><span class="b">hands-on challenges</span><span class="o">=</span><span class="b">first job</span></div>
+    <div class="sheet-progress"><div class="meter"><div class="meter-top"><span>YOUR PATH</span><b id="ckv">0 / ${s.cards.length}</b></div><div class="track"><div class="fill" id="ckf"></div></div></div>
+    <div class="ck-done" id="ckDone"><span>✓ Path complete. Make it real →</span>${skoolBtn('Enter the academy ↗')}</div></div>` : '';
+  sheetEl.innerHTML = `
+    <div class="sheet-top">
+      <div class="sheet-cmd"><span class="pr">$</span> cat ./starter_sheets/${s.file}</div>
+      <label class="search"><span>grep</span><input id="sheetSearch" type="text" placeholder="filter…" aria-label="Filter cheat sheet"></label>
+    </div>
+    ${intro}
+    <div class="cards">${s.cards.map((c, k) => cardHTML(c, k, s.checklist)).join('')}</div>
+    <div class="empty" id="empty">$ grep: no matches</div>
+    ${s.checklist ? '<div style="margin-top:12px"><button class="copy" id="copyAll" style="padding:8px 12px">[ COPY CHECKLIST ]</button></div>' : ''}
+    <div class="banner">
+      <p><b>&gt;</b> Full quizzes, mock exams &amp; guided challenges are inside <b>CyberPath Academy on Skool</b>.</p>
+      <a class="btn" href="${SKOOL}" target="_blank" rel="noopener noreferrer">Unlock on Skool ↗</a>
+    </div>`;
+}
+renderSheet(0);
+tabsEl.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) renderSheet(+t.dataset.t); });
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+}
+function flash(btn) {
+  const old = btn.dataset.label || btn.textContent; btn.dataset.label = old;
+  btn.textContent = 'Copied ✓'; btn.classList.add('done');
+  clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1600);
+}
+sheetEl.addEventListener('click', e => {
+  const s = SHEETS[activeTab];
+  const cb = e.target.closest('[data-copy]');
+  if (cb) { copyText(s.cards[+cb.closest('.card').dataset.i].copy); flash(cb); return; }
+  const all = e.target.closest('#copyAll');
+  if (all) {
+    copyText('# CyberPath Academy — Exam to First Job\n' + $$('.card', sheetEl).map(c => `[${c.classList.contains('checked') ? 'x' : ' '}] ${s.cards[+c.dataset.i].title}`).join('\n')); flash(all); return;
+  }
+  const chk = e.target.closest('.check');
+  if (chk) {
+    const card = chk.closest('.card'); card.classList.toggle('checked');
+    const total = s.cards.length, n = $$('.card.checked', sheetEl).length;
+    $('#ckv').textContent = `${n} / ${total}`; $('#ckf').style.width = (n / total * 100) + '%';
+    if (card.classList.contains('checked')) burstEl(chk, 8);
+    const done = n === total; $('#ckDone').classList.toggle('show', done);
+    if (done) burstEl($('#ckf').parentElement, 28);
+    return;
+  }
+  const tog = e.target.closest('.card-toggle');
+  if (tog && tog.parentElement.nextElementSibling) {
+    const card = tog.closest('.card'), o = card.classList.toggle('open');
+    tog.setAttribute('aria-expanded', o); const ch = $('.chev', tog); if (ch) ch.textContent = o ? '−' : '+';
+  }
+});
+sheetEl.addEventListener('input', e => {
+  if (e.target.id !== 'sheetSearch') return;
+  const q = e.target.value.trim().toLowerCase(); let shown = 0;
+  $$('.card', sheetEl).forEach(c => { const hit = !q || c.dataset.search.includes(q); c.classList.toggle('hide', !hit); if (hit) shown++; });
+  $('#empty').classList.toggle('show', shown === 0);
+});
+
+/* ---------- Floating dock ---------- */
+const dock = $('#dock'); let pulseT;
+$('#dockMin').addEventListener('click', () => dock.classList.add('min'));
+$('#dockRestore').addEventListener('click', () => dock.classList.remove('min'));
+$('#dockClose').addEventListener('click', () => dock.classList.add('gone'));
+
+/* ---------- Scroll effects: progress, grid parallax, dock pulse, nav state, roadmap path fill ---------- */
+const progress = $('#progress'), gridbg = $('#gridbg'), accFill = $('#accFill');
+const secIds = ['roadmap', 'cheat-sheets', 'strategy', 'community'], secEls = secIds.map(id => document.getElementById(id));
+function onScroll() {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (h > 0 ? y / h * 100 : 0) + '%';
+  if (!reduceMotion) gridbg.style.transform = `translate3d(0,${-(y * .25) % 48}px,0)`;
+  dock.classList.toggle('show', y > 360);
+  dock.classList.add('pulse'); clearTimeout(pulseT); pulseT = setTimeout(() => dock.classList.remove('pulse'), 650);
+  let cur = 'top'; secEls.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
+  $$('#navlinks a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  $$('#sidenav a').forEach(a => a.classList.toggle('on', a.dataset.s === cur));
+  // roadmap path: line fills + nodes light up as you scroll through the modules
+  const trig = innerHeight * .62, ar = acc.getBoundingClientRect();
+  accFill.style.height = Math.max(0, Math.min(ar.height - 40, trig - (ar.top + 20))) + 'px';
+  $$('.mod', acc).forEach(m => m.classList.toggle('passed', m.getBoundingClientRect().top + 30 < trig));
+}
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+
+/* ---------- Scroll reveal + counters + text scramble ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target; el.classList.add('in'); io.unobserve(el);
+    $$('.scr', el).forEach(scramble);
+    $$('.cnt', el).forEach(c => tween(c, +c.dataset.to, c.dataset.suf || '', 1400));
+  });
+}, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+$$('.reveal').forEach(el => io.observe(el));
+
+/* ---------- Command palette (Ctrl/⌘ + K) ---------- */
+const ACTIONS = [
+  { t:'Go to ~/roadmap', h:'jump', go:'#roadmap' },
+  { t:'Go to ~/cheat-sheets', h:'jump', go:'#cheat-sheets' },
+  { t:'Go to ~/strategy', h:'jump', go:'#strategy' },
+  { t:'Join CyberPath on Skool ↗', h:'open', url:SKOOL },
+  { t:'Join the Discord ↗', h:'open', url:DISCORD },
+  { t:'Copy email address', h:'copy', copy:'academy.cyberpath@gmail.com' }
+];
+const pal = $('#pal'), palIn = $('#palIn'), palList = $('#palList'); let palIdx = 0, palItems = ACTIONS;
+function renderPal() {
+  const q = palIn.value.toLowerCase(); palItems = ACTIONS.filter(a => a.t.toLowerCase().includes(q)); palIdx = 0;
+  palList.innerHTML = palItems.map((a, i) => `<li data-i="${i}" class="${i === 0 ? 'on' : ''}"><span>${a.t}</span><kbd>${a.h}</kbd></li>`).join('') || '<li class="none">no match</li>';
+}
+function openPal() { pal.classList.add('open'); palIn.value = ''; renderPal(); setTimeout(() => palIn.focus(), 30); }
+function closePal() { pal.classList.remove('open'); }
+function runAction(a) {
+  if (!a) return; closePal();
+  if (a.go) document.querySelector(a.go).scrollIntoView({ behavior: 'smooth' });
+  else if (a.url) window.open(a.url, '_blank', 'noopener');
+  else if (a.copy) { copyText(a.copy); burst(innerWidth / 2, innerHeight / 2, 16); }
+}
+function markPal() { $$('li', palList).forEach((li, i) => li.classList.toggle('on', i === palIdx)); const on = $('li.on', palList); if (on) on.scrollIntoView({ block: 'nearest' }); }
+$('#palBtn').addEventListener('click', openPal);
+pal.addEventListener('click', e => { if (e.target === pal) closePal(); const li = e.target.closest('li[data-i]'); if (li) runAction(palItems[+li.dataset.i]); });
+palIn.addEventListener('input', renderPal);
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.classList.contains('open') ? closePal() : openPal(); return; }
+  if (!pal.classList.contains('open')) return;
+  if (e.key === 'Escape') closePal();
+  else if (e.key === 'ArrowDown') { e.preventDefault(); palIdx = Math.min(palItems.length - 1, palIdx + 1); markPal(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); palIdx = Math.max(0, palIdx - 1); markPal(); }
+  else if (e.key === 'Enter') { e.preventDefault(); runAction(palItems[palIdx]); }
+});
+</script>
+</body>
+</html>
